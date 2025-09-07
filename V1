@@ -1,0 +1,147 @@
+-- ⛏ DenoScripts Menu with 20s Purple Loading Screen + Fixed Menu + Buttons Inside + Fully Visible
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+
+-- 🟣 Loading Screen
+local loadingFrame = Instance.new("Frame", screenGui)
+loadingFrame.Size = UDim2.new(0,400,0,150)
+loadingFrame.Position = UDim2.new(0.5,-200,0.5,-75)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(128,0,128)
+loadingFrame.BorderSizePixel = 0
+Instance.new("UICorner", loadingFrame).CornerRadius = UDim.new(0,20)
+
+local loadingText = Instance.new("TextLabel", loadingFrame)
+loadingText.Size = UDim2.new(1,0,0,40)
+loadingText.Position = UDim2.new(0,0,0,20)
+loadingText.BackgroundTransparency = 1
+loadingText.Text = "Loading DenoScripts..."
+loadingText.TextColor3 = Color3.fromRGB(255,255,255)
+loadingText.TextScaled = true
+loadingText.Font = Enum.Font.GothamBold
+
+local extraText = Instance.new("TextLabel", loadingFrame)
+extraText.Size = UDim2.new(1,0,0,30)
+extraText.Position = UDim2.new(0,0,1,-30)
+extraText.BackgroundTransparency = 1
+extraText.Text = "Youtube : DenoScripts"
+extraText.TextColor3 = Color3.fromRGB(255,255,255)
+extraText.TextScaled = true
+extraText.Font = Enum.Font.Gotham
+
+local progressBarBg = Instance.new("Frame", loadingFrame)
+progressBarBg.Size = UDim2.new(1,-40,0,12)
+progressBarBg.Position = UDim2.new(0,20,1,-60)
+progressBarBg.BackgroundColor3 = Color3.fromRGB(80,0,80)
+progressBarBg.BorderSizePixel = 0
+Instance.new("UICorner", progressBarBg).CornerRadius = UDim.new(0,6)
+
+local progressBar = Instance.new("Frame", progressBarBg)
+progressBar.Size = UDim2.new(0,0,1,0)
+progressBar.BackgroundColor3 = Color3.fromRGB(200,0,255)
+progressBar.BorderSizePixel = 0
+Instance.new("UICorner", progressBar).CornerRadius = UDim.new(0,6)
+
+-- Animate loading bar (20s)
+TweenService:Create(progressBar, TweenInfo.new(20), {Size = UDim2.new(1,0,1,0)}):Play()
+task.wait(20)
+loadingFrame:Destroy()
+
+-- 📋 Main Menu Frame (Fixed size, moved more upward)
+local mainFrame = Instance.new("Frame", screenGui)
+mainFrame.Size = UDim2.new(0,200,0,50)
+mainFrame.Position = UDim2.new(1,-220,0.05,0) -- moved more upward
+mainFrame.BackgroundColor3 = Color3.fromRGB(128,0,128)
+mainFrame.Active = false
+mainFrame.ClipsDescendants = false -- allow buttons to show outside
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0,12)
+
+-- Title with Crown Emoji
+local title = Instance.new("TextLabel", mainFrame)
+title.Size = UDim2.new(0.8,0,1,0)
+title.Position = UDim2.new(0,0,0,0)
+title.BackgroundTransparency = 1
+title.Text = "👑 DenoScripts Menu"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+
+-- Arrow Button
+local arrow = Instance.new("TextButton", mainFrame)
+arrow.Size = UDim2.new(0.2,0,1,0)
+arrow.Position = UDim2.new(0.8,0,0,0)
+arrow.BackgroundTransparency = 1
+arrow.Text = "▼"
+arrow.TextColor3 = Color3.fromRGB(255,255,255)
+arrow.Font = Enum.Font.GothamBold
+arrow.TextScaled = true
+
+-- Buttons inside mainFrame
+local buttons = {}
+local buttonPositions = {}
+
+local function addButton(name, callback, order)
+    local btn = Instance.new("TextButton", mainFrame)
+    btn.Size = UDim2.new(1,-20,0,35)
+    btn.Position = UDim2.new(0,10,0,50) -- initial position
+    btn.BackgroundColor3 = Color3.fromRGB(90,0,120)
+    btn.Text = name
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.GothamMedium
+    btn.TextScaled = true
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
+    btn.Visible = false -- start hidden
+
+    buttonPositions[btn] = 50 + (order-1)*40 -- spacing
+
+    -- Hover effect
+    btn.MouseEnter:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(150,0,200)}):Play()
+    end)
+    btn.MouseLeave:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(90,0,120)}):Play()
+    end)
+
+    -- Connect GitHub callback
+    btn.MouseButton1Click:Connect(callback)
+
+    table.insert(buttons, btn)
+end
+
+-- Add all buttons
+addButton("Randomizer", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/crazy-xx/A/refs/heads/main/Sui"))() end, 1)
+addButton("Auto Age", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/crazy-xx/Auto-age-/refs/heads/main/C1"))() end, 2)
+addButton("Mutation", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/crazy-xx/Mutation-haggu-/refs/heads/main/V1"))() end, 3)
+addButton("Pet Duplicator", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/crazy-xx/Pet-duplicatir/refs/heads/main/Vi"))() end, 4)
+addButton("Trade Scam", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/crazy-xx/Trade-scam-./refs/heads/main/V"))() end, 5)
+addButton("Spawner", function() loadstring(game:HttpGet("https://gitlab.com/darkdark/dark/-/raw/main/Spawner.lua"))() end, 6)
+addButton("Auto Farm", function() loadstring(game:HttpGet("https://lunor.dev/loader"))() end, 7)
+
+-- Arrow toggle
+local expanded = false
+arrow.MouseButton1Click:Connect(function()
+    expanded = not expanded
+    if expanded then
+        arrow.Text = "▲"
+        for _, btn in ipairs(buttons) do
+            btn.Visible = true
+            btn.Position = UDim2.new(0,10,0,50) -- start position
+            TweenService:Create(btn, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+                {Position = UDim2.new(0,10,0,buttonPositions[btn])}):Play()
+        end
+    else
+        arrow.Text = "▼"
+        for _, btn in ipairs(buttons) do
+            TweenService:Create(btn, TweenInfo.new(0.2),
+                {Position = UDim2.new(0,10,0,50)}):Play()
+            task.delay(0.2, function()
+                btn.Visible = false
+            end)
+        end
+    end
+end)
